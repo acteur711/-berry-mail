@@ -68,7 +68,7 @@ if(new URLSearchParams(location.search).has('admin')){$('write').hidden=true;$('
 $('login').onsubmit=async e=>{e.preventDefault();try{const data=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value,password:$('password').value});if(data.user?.id!=='46975123-7cb7-41ed-90a9-2088c16a2b8b')throw Error('관리자 계정이 아닙니다.');token=data.access_token;$('password').value='';await load();$('login').hidden=true;$('logout').hidden=false}catch(e){token='';status(e.message)}};
 $('logout').onclick=async()=>{try{await api('/auth/v1/logout','POST',null,true)}catch{}token='';$('notes').replaceChildren();$('login').hidden=false;$('logout').hidden=true;status('로그아웃되었습니다.')};
 </script><audio id="bgm" preload="metadata"></audio><script>
-const tracks=[{src:'bgm.mp3',title:'でこぼこ',artist:'Furui Riho / CraftBeatz'}];
+const tracks=[{src:'bgm.mp3',title:'でこぼこ',artist:'Furui Riho / CraftBeatz'},{src:'bgm2.mp3',title:'boy for the weekend',artist:'marc indigo'}];
 const el=id=>document.getElementById(id), bgm=el('bgm'), mt=el('musicToggle'), list=el('trackList'), seek=el('seek');let current=0,repeat=true;
 const adminMode=new URLSearchParams(location.search).has('admin');bgm.volume=.35;
 tracks.forEach((t,i)=>list.add(new Option((i+1)+'. '+t.title,i)));
